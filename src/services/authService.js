@@ -1,0 +1,29 @@
+const bcrypt = require('bcrypt');
+const users = require('../data/users');
+const { generateToken } = require('../utils/jwtUtil');
+
+async function login(email, password) {
+  const user = users.find((u) => u.email === email);
+
+  if (!user) {
+    throw new Error('User not found');
+  }
+
+  const isMatch = await bcrypt.compare(password, user.password);
+
+  if (!isMatch) {
+    throw new Error('Invalid password');
+  }
+
+  const token = generateToken(user);
+
+  return {
+    token,
+    user: {
+      id: user.id,
+      email: user.email,
+    },
+  };
+}
+
+module.exports = { login };
