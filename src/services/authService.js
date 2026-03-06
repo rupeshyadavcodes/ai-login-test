@@ -26,4 +26,26 @@ async function login(email, password) {
   };
 }
 
-module.exports = { login };
+async function signup(email, password) {
+  const existingUser = users.find((u) => u.email === email);
+  if (existingUser) {
+    throw new Error('Email already in use');
+  }
+  const hashedPassword = await bcrypt.hash(password, 10);
+  const newUser = {
+    id: users.length ? users[users.length - 1].id + 1 : 1,
+    email,
+    password: hashedPassword,
+  };
+  users.push(newUser);
+  const token = generateToken(newUser);
+  return {
+    token,
+    user: {
+      id: newUser.id,
+      email: newUser.email,
+    },
+  };
+}
+
+module.exports = { login, signup };
