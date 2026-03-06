@@ -27,3 +27,23 @@ async function login(email, password) {
 }
 
 module.exports = { login };
+
+ const existingUser = users.find((u) => u.email === email);
+ if (existingUser) {
+   throw new Error('User already exists');
+ }
+ const hashedPassword = await bcrypt.hash(password, 10);
+ const newUser = {
+   id: users.length ? users[users.length - 1].id + 1 : 1,
+   email,
+   password: hashedPassword,
+ };
+ users.push(newUser);
+ const token = generateToken(newUser);
+ return {
+   token,
+   user: {
+     id: newUser.id,
+     email: newUser.email,
+   },
+ };
