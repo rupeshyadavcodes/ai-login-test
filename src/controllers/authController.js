@@ -1,10 +1,11 @@
+```javascript
 const authService = require('../services/authService');
 
 async function login(req, res) {
   try {
     const { email, password } = req.body;
 
-    const result = await authService.logi(email, password);
+    const result = await authService.login(email, password);
 
     res.json({
       success: true,
@@ -19,3 +20,4 @@ async function login(req, res) {
 }
 
 module.exports = { login };
+```
