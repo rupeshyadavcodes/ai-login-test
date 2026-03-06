@@ -19,3 +19,17 @@ async function login(req, res) {
 }
 
 module.exports = { login };
+
+ try {
+   const { email, password } = req.body;
+   const result = await authService.signup(email, password);
+   res.json({
+     success: true,
+     data: result,
+   });
+ } catch (error) {
+   res.status(400).json({
+     success: false,
+     message: error.message,
+   });
+ }
