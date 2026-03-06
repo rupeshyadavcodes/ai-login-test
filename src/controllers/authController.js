@@ -1,57 +1,23 @@
 const authService = require('../services/authService');
 
-async function login(req, res) {
+const register = (req, res) => {
+  const { email, password } = req.body;
   try {
-    const { email, password } = req.body;
-
-    const result = await authService.logi(email, password);
-
-    res.json({
-      success: true,
-      data: result,
-    });
+    const newUser = authService.register(email, password);
+    res.status(201).json(newUser);
   } catch (error) {
-    res.status(400).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(400).json({ message: error.message });
   }
-}
+};
 
-async function signup(req, res) {
+const login = (req, res) => {
+  const { email, password } = req.body;
   try {
-    const { email, password } = req.body;
-
-    const result = await authService.signup(email, password);
-
-    res.json({
-      success: true,
-      data: result,
-    });
+    const user = authService.login(email, password);
+    res.status(200).json(user);
   } catch (error) {
-    res.status(400).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(400).json({ message: error.message });
   }
-}
+};
 
-async function forgotPassword(req, res) {
-  try {
-    const { email } = req.body;
-
-    const result = await authService.forgotPassword(email);
-
-    res.json({
-      success: true,
-      data: result,
-    });
-  } catch (error) {
-    res.status(400).json({
-      success: false,
-      message: error.message,
-    });
-  }
-}
-
-module.exports = { login, signup, forgotPassword };
+module.exports = { register, login };
