@@ -1,9 +1,9 @@
 const bcrypt = require('bcrypt');
-const users = require('../data/users');
+const User = require('../models/User');
 const { generateToken } = require('../utils/jwtUtil');
 
 async function login(email, password) {
-  const user = users.find((u) => u.email === email);
+  const user = await User.findByEmail(email);
 
   if (!user) {
     throw new Error('User not found');
@@ -27,15 +27,14 @@ async function login(email, password) {
 }
 
 async function signup(email, password) {
-  const existingUser = users.find((u) => u.email === email);
+  const existingUser = await User.findByEmail(email);
 
   if (existingUser) {
     throw new Error('User already exists');
   }
 
   const hashedPassword = await bcrypt.hash(password, 10);
-  const newUser = { id: users.length + 1, email, password: hashedPassword };
-  users.push(newUser);
+  const newUser = await User.create({ email, password: hashedPassword });
 
   const token = generateToken(newUser);
 
@@ -49,7 +48,7 @@ async function signup(email, password) {
 }
 
 async function forgotPassword(email) {
-  const user = users.find((u) => u.email === email);
+  const user = await User.findByEmail(email);
 
   if (!user) {
     throw new Error('User not found');
