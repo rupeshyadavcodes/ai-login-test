@@ -1,10 +1,28 @@
 const express = require('express');
-const authRoutes = require('./routes/authRoutes');
+const bodyParser = require('body-parser');
+const users = require('./data/users');
 
 const app = express();
+app.use(bodyParser.json());
 
-app.use(express.json());
+// Endpoint to get all users
+app.get('/users', (req, res) => {
+  res.json(users);
+});
 
-app.use('/auth', authRoutes);
+// Endpoint to create a new user
+app.post('/users', (req, res) => {
+  const { email, password } = req.body;
+  const newUser = {
+    id: users.length + 1,
+    email,
+    password: bcrypt.hashSync(password, 10),
+  };
+  users.push(newUser);
+  res.status(201).json(newUser);
+});
 
-module.exports = app;
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
+});
