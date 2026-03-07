@@ -1,5 +1,6 @@
 const bcrypt = require('bcrypt');
 const users = require('../data/users');
+const User = require('../models/User');
 const { generateToken } = require('../utils/jwtUtil');
 
 async function login(email, password) {
@@ -33,8 +34,7 @@ async function signup(email, password) {
     throw new Error('User already exists');
   }
 
-  const hashedPassword = await bcrypt.hash(password, 10);
-  const newUser = { id: users.length + 1, email, password: hashedPassword };
+  const newUser = await User.create(email, password);
   users.push(newUser);
 
   const token = generateToken(newUser);
