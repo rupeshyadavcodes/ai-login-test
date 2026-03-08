@@ -1,11 +1,3 @@
-const bcrypt = require('bcrypt');
+const User = require('../models/userModel');
 
-const users = [
-  {
-    id: 1,
-    email: 'test@test.com',
-    password: bcrypt.hashSync('123456', 10),
-  },
-];
-
-module.exports = users;
+module.exports = User;
