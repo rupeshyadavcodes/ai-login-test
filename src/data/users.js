@@ -1,11 +1,17 @@
-const bcrypt = require('bcrypt');
+const User = require('../models/userModel');
 
 const users = [
   {
-    id: 1,
     email: 'test@test.com',
-    password: bcrypt.hashSync('123456', 10),
+    password: '123456', // This will be hashed during signup
   },
 ];
 
-module.exports = users;
+async function seedUsers() {
+  for (const user of users) {
+    const hashedPassword = await bcrypt.hash(user.password, 10);
+    await User.create({ email: user.email, password: hashedPassword });
+  }
+}
+
+module.exports = { seedUsers };
